@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36301.6 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OfekUno", "OfekUno\OfekUno.csproj", "{DD625D4E-2916-42E1-9D94-35A199F772E9}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{DD625D4E-2916-42E1-9D94-35A199F772E9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DD625D4E-2916-42E1-9D94-35A199F772E9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DD625D4E-2916-42E1-9D94-35A199F772E9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DD625D4E-2916-42E1-9D94-35A199F772E9}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {41ED653D-FABC-4975-A918-37757C1907C0}
+	EndGlobalSection
+EndGlobal
