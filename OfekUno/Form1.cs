@@ -18,7 +18,7 @@ namespace OfekUno
         public Form1()
         {
             InitializeComponent();
-            UnoDeck unoDeck1 = new UnoDeck();
+            /*UnoDeck unoDeck1 = new UnoDeck();
             unoDeck1.PrintDeck();
             Console.WriteLine();
             unoDeck1.Shuffle();
@@ -35,7 +35,7 @@ namespace OfekUno
                 card.Location = location;
                 this.Controls.Add(card);
             }
-
+            */
 
         }
 
@@ -56,8 +56,22 @@ namespace OfekUno
 
         private void player1_Click(object sender, EventArgs e)
         {
+            
+            Player player = new Player("ofek");
             Game game = new Game(player);
             game.Show();
+        }
+
+        private void player2_Click_1(object sender, EventArgs e)
+        {
+            Player player = new Player("player2");
+            Game game = new Game(player);
+            game.Show();
+        }
+
+        private void timer1_Tick(object sender, EventArgs e)
+        {
+
         }
     }
 }
