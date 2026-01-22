@@ -7,13 +7,15 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-
+using System.Xml.Linq;
+//friday
 namespace OfekUno
 {
     public partial class Form1 : Form
     {
-        private Player player;
 
+        private GameState sharedState;
+        private bool isPlayer1Joined = false;
 
         public Form1()
         {
@@ -37,36 +39,38 @@ namespace OfekUno
             }
             */
 
-        }
-
-        private void textBox1_TextChanged(object sender, EventArgs e)
-        {
-            
-        }
-
-        private void label1_Click(object sender, EventArgs e)
-        {
 
         }
 
-        public void picked(Button button) { 
-            button.Enabled = false;
-        
-        }
 
         private void player1_Click(object sender, EventArgs e)
         {
-            
-            Player player = new Player("ofek");
-            Game game = new Game(player);
-            game.Show();
+            if (!isPlayer1Joined) {
+                sharedState = new GameState();
+                Player player1 = new Player(txtName.Text);
+                Game gameWindow1 = new Game(player1, sharedState, 0); // Index 0
+                gameWindow1.Show();
+
+                isPlayer1Joined = true;
+                gameWindow1.lblStatus.Text = "Player 1 Joined. Waiting for Player 2...";
+                startBtn.Text = "Join as Player 2";
+                txtName.Clear();
+                this.Hide();
+
+            }
+            else
+            {
+                Player p2 = new Player(txtName.Text);
+                Game gameWindow2 = new Game(p2, sharedState, 1); // Index 1
+                gameWindow2.Show();
+                this.Hide();
+            }
+
         }
 
         private void player2_Click_1(object sender, EventArgs e)
         {
-            Player player = new Player("player2");
-            Game game = new Game(player);
-            game.Show();
+            Player player2 = new Player("player2");
         }
 
         private void timer1_Tick(object sender, EventArgs e)

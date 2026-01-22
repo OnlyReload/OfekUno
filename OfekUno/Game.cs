@@ -13,36 +13,33 @@ namespace OfekUno
     public partial class Game : Form
     {
         private Player player;
+        private GameState state;
+        private int myPlayerIndex;
 
-        public Game(Player player)
+        // Update constructor to take the shared deck and the starting card
+        public Game(Player player, GameState sharedState, int playerIndex)
         {
             InitializeComponent();
             this.player = player;
+            this.state = sharedState;
+            this.myPlayerIndex = playerIndex;
 
-            // Start the simple slide animation
             SlideWelcome();
 
-            // Setup the Deck
-            UnoDeck deck = new UnoDeck();
-            deck.Shuffle();
-
-            // Setup the Panel for cards
-            playerCardsPanel.WrapContents = false;
-            playerCardsPanel.AutoScroll = true;
-
-            // Draw 5 cards and add them to the hand
+            // Use the shared deck for drawing player cards
             for (int i = 0; i < 5; i++)
             {
-                UnoCard card = deck.DrawCard();
+                UnoCard card = state.Deck.DrawCard(); // Drawing from the same deck object
                 player.playerCards.Add(card);
-
                 VisualUnoCard visualUnoCard = new VisualUnoCard(card);
-
-                // Keep the stacking margin
                 visualUnoCard.Margin = new Padding(0, 0, -30, 0);
-
                 playerCardsPanel.Controls.Add(visualUnoCard);
             }
+
+            // Use the specific card passed in as the stack
+            VisualUnoCard vsstack = new VisualUnoCard(state.Deck.DrawCard());
+            vsstack.Location = new Point(150, 150);
+            this.Controls.Add(vsstack);
         }
 
         private void Game_Load(object sender, EventArgs e)
