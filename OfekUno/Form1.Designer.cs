@@ -50,7 +50,7 @@
             this.player2.TabIndex = 1;
             this.player2.Text = "player2";
             this.player2.UseVisualStyleBackColor = true;
-            this.player2.Click += new System.EventHandler(this.player2_Click_1);
+            //this.player2.Click += new System.EventHandler(this.player2_Click_1);
             // 
             // Form1
             // 
@@ -61,6 +61,7 @@
             this.Controls.Add(this.player1);
             this.Name = "Form1";
             this.Text = "Form1";
+            //this.Load += new System.EventHandler(this.Form1_Load);
             this.ResumeLayout(false);
 
         }

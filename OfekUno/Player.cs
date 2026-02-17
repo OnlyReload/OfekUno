@@ -1,21 +1,17 @@
 ﻿using System.Collections.Generic;
-using System.Data;
 
-public class Player
+namespace OfekUno
 {
-    public Player(string name)
+    public class Player
     {
-        this.name = name;
-        this.playerCards = new List<UnoCard>();
+        public string Name { get; set; }
+
+        // The Game.cs code looks for "Hand", so we name it Hand here
+        public List<UnoCard> Hand { get; set; } = new List<UnoCard>();
+
+        public Player(string name)
+        {
+            Name = name;
+        }
     }
-
-    public string name { get; set; }
-    public List<UnoCard> playerCards { get; set; }
-
-    public int cardCount() {  return playerCards.Count; }
-
-
-
-
-
 }

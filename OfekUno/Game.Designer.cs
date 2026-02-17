@@ -30,6 +30,7 @@
         {
             this.playerCardsPanel = new System.Windows.Forms.FlowLayoutPanel();
             this.welcome = new System.Windows.Forms.Label();
+            this.draw = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // playerCardsPanel
@@ -48,16 +49,26 @@
             this.welcome.TabIndex = 1;
             this.welcome.Text = "label1";
             // 
+            // draw
+            // 
+            this.draw.Location = new System.Drawing.Point(679, 74);
+            this.draw.Name = "draw";
+            this.draw.Size = new System.Drawing.Size(84, 86);
+            this.draw.TabIndex = 2;
+            this.draw.Text = "Draw Card";
+            this.draw.UseVisualStyleBackColor = true;
+            this.draw.Click += new System.EventHandler(this.draw_Click);
+            // 
             // Game
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.draw);
             this.Controls.Add(this.welcome);
             this.Controls.Add(this.playerCardsPanel);
             this.Name = "Game";
             this.Text = "Game";
-            this.Load += new System.EventHandler(this.Game_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -67,5 +78,6 @@
 
         private System.Windows.Forms.FlowLayoutPanel playerCardsPanel;
         private System.Windows.Forms.Label welcome;
+        private System.Windows.Forms.Button draw;
     }
 }
