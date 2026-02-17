@@ -18,14 +18,10 @@ namespace OfekUno
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new Form1());
+            Application.Run(new Login());
 
 
-            UnoDeck unoDeck = new UnoDeck();
-            unoDeck.PrintDeck();
-            Console.WriteLine();
-            unoDeck.Shuffle();
-            unoDeck.PrintDeck();
+            
 
 
         }

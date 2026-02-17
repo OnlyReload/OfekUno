@@ -134,7 +134,7 @@ namespace OfekUno
 
                 case "ADD":
                     int pID = int.Parse(parts[1]);
-                    if (Form1.MyPlayerId == pID)
+                    if (Login.MyPlayerId == pID)
                     {
                         AddNewCardToHand(parts[2]);
                     }
@@ -149,7 +149,7 @@ namespace OfekUno
                     int turnIndex = int.Parse(parts[1]);
                     UpdateTopCardVisual(parts[2]);
 
-                    if (Form1.MyPlayerId == turnIndex)
+                    if (Login.MyPlayerId == turnIndex)
                     {
                         welcome.Text = "YOUR TURN!";
                         welcome.ForeColor = Color.Green;
