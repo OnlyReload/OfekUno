@@ -2,17 +2,21 @@
 using System.Drawing;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
-using System.Collections.Generic;
 
 namespace OfekUno
 {
     public partial class Login : Form
     {
+
+        private const string ServerIP = "127.0.0.1";
+        // יש להכניס כתובת איי פי של שרת!
+
+
         public static int MyPlayerId;
 
         private Panel container;
         private TextBox txtUser, txtPass, txtEmail;
-        private ComboBox comboCountry; // Replaced TextBox with ComboBox
+        private ComboBox comboCountry, comboGender;
         private Button btnAction, btnSwitch;
         private Label lblTitle, lblStatus, lblStrength;
         private bool isRegisterMode = false;
@@ -21,7 +25,7 @@ namespace OfekUno
         {
             InitializeComponent();
             SetupModernUI();
-            SetMode(false); // Force Login mode by default
+            SetMode(false);
         }
 
         private void SetupModernUI()
@@ -44,11 +48,9 @@ namespace OfekUno
                 TextAlign = ContentAlignment.MiddleCenter
             };
 
-            // Username & Email
             txtUser = CreateStyledTextBox("Username");
             txtEmail = CreateStyledTextBox("Email (example@mail.com)");
 
-            // Country Selection
             comboCountry = new ComboBox
             {
                 Dock = DockStyle.Top,
@@ -59,9 +61,21 @@ namespace OfekUno
                 Margin = new Padding(0, 0, 0, 15),
                 DropDownStyle = ComboBoxStyle.DropDownList
             };
-            // Add a few sample countries
             comboCountry.Items.AddRange(new string[] { "Israel", "USA", "UK", "Canada", "Germany", "France", "Japan" });
             comboCountry.SelectedIndex = 0;
+
+            comboGender = new ComboBox
+            {
+                Dock = DockStyle.Top,
+                Font = new Font("Segoe UI", 11),
+                BackColor = Color.FromArgb(30, 30, 30),
+                ForeColor = Color.White,
+                FlatStyle = FlatStyle.Flat,
+                Margin = new Padding(0, 0, 0, 15),
+                DropDownStyle = ComboBoxStyle.DropDownList
+            };
+            comboGender.Items.AddRange(new string[] { "Male", "Female", "Other" });
+            comboGender.SelectedIndex = 0;
 
             txtPass = CreateStyledTextBox("Password", true);
             lblStrength = new Label { Text = "", Font = new Font("Segoe UI", 8), ForeColor = Color.Gray, Height = 20, Dock = DockStyle.Top };
@@ -93,6 +107,7 @@ namespace OfekUno
             container.Controls.Add(btnAction);
             container.Controls.Add(lblStrength);
             container.Controls.Add(txtPass);
+            container.Controls.Add(comboGender);
             container.Controls.Add(comboCountry);
             container.Controls.Add(txtEmail);
             container.Controls.Add(txtUser);
@@ -137,16 +152,16 @@ namespace OfekUno
             isRegisterMode = register;
             txtEmail.Visible = register;
             comboCountry.Visible = register;
+            comboGender.Visible = register;
             lblStrength.Visible = register;
 
             lblTitle.Text = register ? "CREATE ACCOUNT" : "WELCOME BACK";
             btnAction.Text = register ? "REGISTER" : "LOGIN";
             btnSwitch.Text = register ? "Already have an account? Login" : "Don't have an account? Register";
 
-            this.Height = register ? 550 : 400;
+            this.Height = register ? 600 : 400;
         }
 
-        // Strength check: Uppercase, Lowercase, Number, and 8+ chars
         private bool IsPasswordStrong(string pass)
         {
             return Regex.IsMatch(pass, @"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$");
@@ -169,7 +184,6 @@ namespace OfekUno
 
         private void HandleAuth()
         {
-            // 1. Check for empty fields
             if (string.IsNullOrWhiteSpace(txtUser.Text) || txtUser.Text == "Username" ||
                 string.IsNullOrWhiteSpace(txtPass.Text) || txtPass.Text == "Password")
             {
@@ -189,7 +203,6 @@ namespace OfekUno
                     MessageBox.Show("Please enter a valid email address.");
                     return;
                 }
-                // 2. REQUIRE Strong Password
                 if (!IsPasswordStrong(txtPass.Text))
                 {
                     MessageBox.Show("Password is not strong enough!\nRequirement: 8+ characters, at least one uppercase letter and one number.");
@@ -199,9 +212,10 @@ namespace OfekUno
 
             try
             {
-                ClientSocket.Connect("127.0.0.1");
+                ClientSocket.Connect(ServerIP);
+
                 string data = isRegisterMode
-                    ? $"REGISTER|{txtUser.Text}|{txtPass.Text}|{txtEmail.Text}|{comboCountry.SelectedItem}"
+                    ? $"REGISTER|{txtUser.Text}|{txtPass.Text}|{txtEmail.Text}|{comboCountry.SelectedItem}|{comboGender.SelectedItem}"
                     : $"LOGIN|{txtUser.Text}|{txtPass.Text}";
 
                 ClientSocket.Send(data);
@@ -210,7 +224,7 @@ namespace OfekUno
                 if (response != null && response.StartsWith("AUTH_SUCCESS"))
                 {
                     MyPlayerId = int.Parse(response.Split('|')[1]);
-                    new Game(new Player(txtUser.Text)).Show();
+                    new Lobby(new Player(txtUser.Text)).Show();
                     this.Hide();
                 }
                 else

@@ -13,9 +13,10 @@ namespace OfekUno
 
         public static void Connect(string ip)
         {
+            if (Client != null && Client.Connected) return;
+
             try
             {
-                // Connect to server on port 8888
                 Client = new TcpClient(ip, 8888);
                 NetworkStream stream = Client.GetStream();
 
@@ -35,7 +36,5 @@ namespace OfekUno
                 Writer.WriteLine(message);
             }
         }
-
-
     }
 }

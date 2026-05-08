@@ -35,25 +35,28 @@
             // 
             // playerCardsPanel
             // 
-            this.playerCardsPanel.Location = new System.Drawing.Point(38, 268);
+            this.playerCardsPanel.Location = new System.Drawing.Point(120, 763);
+            this.playerCardsPanel.Margin = new System.Windows.Forms.Padding(10, 9, 10, 9);
             this.playerCardsPanel.Name = "playerCardsPanel";
-            this.playerCardsPanel.Size = new System.Drawing.Size(725, 170);
+            this.playerCardsPanel.Size = new System.Drawing.Size(2296, 484);
             this.playerCardsPanel.TabIndex = 0;
             // 
             // welcome
             // 
             this.welcome.AutoSize = true;
-            this.welcome.Location = new System.Drawing.Point(100, 111);
+            this.welcome.Location = new System.Drawing.Point(317, 316);
+            this.welcome.Margin = new System.Windows.Forms.Padding(10, 0, 10, 0);
             this.welcome.Name = "welcome";
-            this.welcome.Size = new System.Drawing.Size(35, 13);
+            this.welcome.Size = new System.Drawing.Size(100, 37);
             this.welcome.TabIndex = 1;
             this.welcome.Text = "label1";
             // 
             // draw
             // 
-            this.draw.Location = new System.Drawing.Point(679, 74);
+            this.draw.Location = new System.Drawing.Point(2150, 211);
+            this.draw.Margin = new System.Windows.Forms.Padding(10, 9, 10, 9);
             this.draw.Name = "draw";
-            this.draw.Size = new System.Drawing.Size(84, 86);
+            this.draw.Size = new System.Drawing.Size(266, 245);
             this.draw.TabIndex = 2;
             this.draw.Text = "Draw Card";
             this.draw.UseVisualStyleBackColor = true;
@@ -61,14 +64,16 @@
             // 
             // Game
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(19F, 37F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(2533, 1281);
             this.Controls.Add(this.draw);
             this.Controls.Add(this.welcome);
             this.Controls.Add(this.playerCardsPanel);
+            this.Margin = new System.Windows.Forms.Padding(10, 9, 10, 9);
             this.Name = "Game";
             this.Text = "Game";
+            this.Load += new System.EventHandler(this.Game_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 
